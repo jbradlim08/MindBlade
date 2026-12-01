@@ -24,6 +24,11 @@ var player_pos_before_die: Vector2
 var was_on_floor: bool = true
 
 func _ready() -> void:
+	# if it is defeated earlier, free
+	if GameData.is_enemy_defeated(get_path()):
+		set_physics_process(false)  
+		queue_free()
+		return
 	player_ref = get_tree().get_first_node_in_group(
 		 Constants.PLAYER_BODY_GROUP
 	)

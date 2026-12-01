@@ -277,6 +277,8 @@ func hurt() -> void:
 	hurt_timer.start() # approx 0.4s, until the next hurt
 
 func die() -> void:
+	GameData.mark_enemy_defeated(get_path())
+	GameData.dropped_knives.append({"pos": global_position, "dir": dir}) # has to be done before the animation starts
 	Utils.toggle_col_layer_mask(self, 4, false)
 	set_physics_process(false)
 	velocity.x = 0.0
@@ -288,7 +290,9 @@ func die() -> void:
 	await anim.animation_finished
 	# signal: to spawn its blade from object container, persist the whole time
 	SignalManager.on_hk_die.emit(global_position, dir)
+	
 	# spawn collectible is in AnimationPlayer
+	
 
 #region Auxiliary
 func blink() -> void:

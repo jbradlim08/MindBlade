@@ -86,6 +86,10 @@ func _ready() -> void:
 	SignalManager.on_set_life_rune.connect(use_life_rune)
 	
 	base_scale = sprite.scale # set the base_scale, used later in tweens
+	
+	# temporary
+	const CHECKPOINT_RUNE = preload("uid://dshd8ovwm12pt")
+	GameData.add_rune(CHECKPOINT_RUNE, 3)
 
 func _input(event: InputEvent) -> void:
 	if not can_get_input:

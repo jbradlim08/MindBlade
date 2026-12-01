@@ -30,6 +30,10 @@ func _ready() -> void:
 	
 	# error message
 	SignalManager.on_error_message.connect(spawn_error_message)
+	
+	# bring back the knives left by enemies defeated earlier
+	for k in GameData.dropped_knives:
+		spawn_hkknife(k["pos"], k["dir"])
 
 func spawn_shockwave(pos: Vector2) -> void:
 	var sw = SHOCKWAVE.instantiate()
@@ -69,6 +73,8 @@ func spawn_slash(pos: Vector2) -> void:
 	call_deferred("add_child", slash)
 	
 func spawn_hkknife(pos: Vector2, dir: float) -> void:
+	if dir == 0.0: # default
+		dir = 1.0
 	var knife = HK_KNIFE.instantiate()
 	knife.global_position = pos
 	knife.transform.x.x = dir

@@ -66,6 +66,7 @@ func load_selected_rune_info(rune: RuneData) -> void:
 	# change the display name
 	rune_name.text = selected_rune.name.replace(" ", "\n") # next word = new line
 	
+	# reupdate the cost
 	for cost in cost_list.get_children():
 		cost.queue_free() # refresh
 	for mtrial in rune.cost:
@@ -78,7 +79,7 @@ func load_selected_rune_info(rune: RuneData) -> void:
 func update_sliders() -> void:
 	# craft slider
 	var most_craftable = GameData.max_craftable_rune(selected_rune)
-	# remainder
+		# remainder
 	var have: int = GameData.runes.get(selected_rune, 0)
 	most_craftable = mini(most_craftable, GameData.RUNE_MAX_AMOUNT - have)
 	
@@ -90,8 +91,8 @@ func update_sliders() -> void:
 	
 	# sell slider
 	var most_sellable = GameData.max_sellable_rune(selected_rune)
-	# remainder
-	# try to find the maximum rune we can sell, so the materials won't exceed the maximum
+		# remainder
+		# try to find the maximum rune we can sell, so the materials won't exceed the maximum
 	var room_for := 999999
 	for mtrial in selected_rune.cost:
 		# how many material left can fit in the space

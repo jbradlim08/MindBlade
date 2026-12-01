@@ -127,3 +127,17 @@ static var level_start_pos: Dictionary = {
 static func get_level_start_pos(level: String) -> Vector2:
 	return level_start_pos[level]
 #endregion
+
+#region Defeated Enemies
+static var defeated_enemies: Dictionary = {}   # used as a set
+
+static func mark_enemy_defeated(path: NodePath) -> void:
+	defeated_enemies[str(path)] = true
+
+static func is_enemy_defeated(path: NodePath) -> bool:
+	return defeated_enemies.has(str(path)) # the enemy path will show up if it is defeated
+
+#endregion
+
+#region Left Over Properties
+static var dropped_knives: Array[Dictionary] = [] # each entry: {"pos": Vector2, "dir": float}

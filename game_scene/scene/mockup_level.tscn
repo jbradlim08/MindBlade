@@ -1,0 +1,14 @@
+[gd_scene format=4 uid="uid://dkdt2p3xi4agy"]
+
+[ext_resource type="PackedScene" uid="uid://ccbfi2pcxwqiw" path="res://level_map/world/world_map.tscn" id="1_m2jko"]
+[ext_resource type="PackedScene" uid="uid://cj8jl8u1umq2a" path="res://level_map/danger/danger_map.tscn" id="2_bjgb3"]
+[ext_resource type="PackedScene" uid="uid://1f2r7yrvlvjf" path="res://level_map/wallpaper/wallpaper_map.tscn" id="3_yfq6r"]
+
+[node name="MockupLevel" type="Node2D" unique_id=846177590]
+
+[node name="WorldMap" parent="." unique_id=1447619522 instance=ExtResource("1_m2jko")]
+tile_map_data = PackedByteArray("AAAAAAAAAQAAAAAAAAABAAAAAQAAAAAAAAACAAAAAQAAAAAAAAADAAAAAQAAAAAAAAAEAAAAAQAAAAAAAAAFAAAAAQAAAAAAAAAGAAAAAQAAAAAAAAAHAAAAAQAAAAAAAAAIAAAAAQAAAAAAAAAHAAEAAQAAAAAAAAAGAAEAAQAAAAAAAAAFAAEAAQAAAAAAAAAEAAEAAQAAAAAAAAADAAEAAQAAAAAAAAACAAEAAQAAAAAAAAABAAEAAQAAAAAAAAAAAAEAAQAAAAAAAAAIAAEAAQAAAAAAAAAJAAAAAQAAAAAAAAAJAAEAAQAAAAAAAAAKAAAAAQAAAAAAAAAKAAEAAQAAAAAAAAALAAAAAQAAAAAAAAALAAEAAQAAAAAAAAAMAAAAAQAAAAAAAAANAAAAAQAAAAAAAAANAAEAAQAAAAAAAAAOAAEAAQAAAAAAAAAOAAAAAQAAAAAAAAAMAAEAAQAAAAAAAAAPAAEAAQAAAAAAAAAPAAAAAQAAAAAAAAA=")
+
+[node name="DangerMap" parent="." unique_id=55054326 instance=ExtResource("2_bjgb3")]
+
+[node name="WallpaperMap" parent="." unique_id=1426211610 instance=ExtResource("3_yfq6r")]
