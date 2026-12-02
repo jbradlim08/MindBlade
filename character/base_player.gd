@@ -493,14 +493,17 @@ func transition() -> void:
 	velocity = Vector2.ZERO
 	global_position = GameData.get_checkpoint_pos()
 	anim.speed_scale = 1.0 # resume the animations
+	anim.play("RESET")
+	anim.advance(0)
+	set_state(PlayerState.IDLE) # set IDLE before the physics_process is true to avoid offset at the entrance because of dash
 	sprite.self_modulate = Color.WHITE # turn normal
 	set_physics_process(true) # so player can fall and can throw blade (not restricted by input disability)
 	await get_tree().create_timer(0.3).timeout # wait till everything is settled
-	set_state(PlayerState.IDLE)
 
 	# 3. fade in
 	entrance() # zoom in player
 	var fade_in := create_tween()
+	print(global_position, " | ", GameData.get_checkpoint_pos())
 	fade_in.tween_property(fade_rect, "color:a", 0.0, 0.5)
 	await fade_in.finished
 
@@ -599,8 +602,10 @@ func _on_hurtbox_area_entered(area: Area2D) -> void:
 func hit_danger() -> void:
 	# when player is hit, fade black -> enemy and all animation freezed ->
 	# player go back to last checkpoint -> player IDLE -> fade in -> game resume
+	is_dashing = false # dash should be false
 	take_damage(GameData.get_spike_dmg(), Vector2.ZERO, false)
 	set_physics_process(false)
+	velocity = Vector2.ZERO
 	# disable any input
 	can_get_input = false
 	sprite.self_modulate = Color(3.0, 0.0, 0.0) # turn player to red since we are not calling set_state(HURT) to apply its reaction
