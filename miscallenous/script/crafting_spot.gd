@@ -46,6 +46,7 @@ func _on_body_exited(_body: Node2D) -> void:
 	is_player_near = false
 	canvas_layer.hide()
 
+# if player click the panel, hide the Crafting Menu
 func _on_panel_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton \
 			and event.button_index == MOUSE_BUTTON_LEFT \

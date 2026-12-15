@@ -48,6 +48,7 @@ var SOUNDS: Dictionary = {
 	CRAFT_SOUND: preload("res://asset/sound/craft.wav"),
 }
 
+# called and assign a clip to every node's AudioStreamPlayer 
 func play_clip(player, clip_key: String, volume: float, pitch_scale: float) -> void:
 	if SOUNDS.has(clip_key) == false:
 		return

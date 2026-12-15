@@ -18,8 +18,8 @@ const COLOR_MAX: Color = Color("#baffd3")
 signal on_creature_die
 
 func init_setup(new_hp, new_max_hp) -> void:
-	cur_hp = new_hp
 	max_hp = new_max_hp
+	cur_hp = new_hp
 	
 	max_value = max_hp
 	set_value(cur_hp)

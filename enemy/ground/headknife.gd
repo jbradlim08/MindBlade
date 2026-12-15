@@ -277,8 +277,10 @@ func hurt() -> void:
 	hurt_timer.start() # approx 0.4s, until the next hurt
 
 func die() -> void:
+	# notify game data that this enemy is defeated and the knife is dropped
 	GameData.mark_enemy_defeated(get_path())
 	GameData.dropped_knives.append({"pos": global_position, "dir": dir}) # has to be done before the animation starts
+	
 	Utils.toggle_col_layer_mask(self, 4, false)
 	set_physics_process(false)
 	velocity.x = 0.0

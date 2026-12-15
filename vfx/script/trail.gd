@@ -11,8 +11,9 @@ func _ready() -> void:
 
 func _process(delta) -> void:
 	pos = object.global_position
-	queue.push_front(pos)
+	queue.push_front(pos) # keep on adding the trail
 	
+	# start removing the last index of the trail when the size reach its max
 	if queue.size() > (length_multiplier / delta):
 		# use delta for persistent length and time
 		queue.pop_back()

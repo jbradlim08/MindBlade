@@ -32,8 +32,9 @@ func _ready() -> void:
 	SignalManager.on_error_message.connect(spawn_error_message)
 	
 	# bring back the knives left by enemies defeated earlier
-	for k in GameData.dropped_knives:
-		spawn_hkknife(k["pos"], k["dir"])
+	if get_tree().current_scene.scene_file_path == SceneManager.LEVEL.resource_path:
+		for knife in GameData.dropped_knives:
+			spawn_hkknife(knife["pos"], knife["dir"])
 
 func spawn_shockwave(pos: Vector2) -> void:
 	var sw = SHOCKWAVE.instantiate()

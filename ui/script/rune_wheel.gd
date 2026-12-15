@@ -60,12 +60,14 @@ func get_angle() -> float:
 func move_pointer() -> void:
 	# happen every frame
 	var angle = get_angle()
-	# slot 1
+	
+	# hide pointer on ready, and show it after mouse make a movement
 	if angle == 0.0:
 		pointer.hide()
 	else:
 		pointer.show()
 	
+	# slot 1
 	if angle > 180 and angle <= 225:
 		set_pointer_rot(292.5)
 		wheel_select = WheelSelection.SLOT1
