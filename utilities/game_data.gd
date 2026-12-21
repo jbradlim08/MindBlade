@@ -105,7 +105,7 @@ static func get_spike_dmg() -> int: return spike_dmg
 #endregion
 
 #region Enemy
-static var headknife_hp: int = 10
+static var headknife_hp: int = 50
 static var headknife_dmg: int = 10
 
 static func get_headknife_hp() -> int: return headknife_hp

@@ -111,6 +111,7 @@ shape = SubResource("CircleShape2D_gywyn")
 [node name="Sound" type="AudioStreamPlayer2D" parent="." unique_id=1679367530]
 stream = ExtResource("5_2phbn")
 volume_db = 2.0
+pitch_scale = 1.2
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=542785944]
 libraries/ = SubResource("AnimationLibrary_usvdv")
