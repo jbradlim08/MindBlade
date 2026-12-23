@@ -1,6 +1,6 @@
 [gd_scene format=4 uid="uid://bcfyp34txl5im"]
 
-[ext_resource type="Script" uid="uid://kqp52vid70km" path="res://game_scene/script/all_scene.gd" id="1_tj7uv"]
+[ext_resource type="Script" uid="uid://d32oxu38ebj8a" path="res://game_scene/script/level_scene.gd" id="1_5jjs2"]
 [ext_resource type="PackedScene" uid="uid://b2wrfdqey7c0y" path="res://ui/scene/player_ui.tscn" id="2_tv20m"]
 [ext_resource type="PackedScene" uid="uid://ci8a4b8pdpwpk" path="res://ui/scene/rune_wheel.tscn" id="3_5jjs2"]
 [ext_resource type="PackedScene" uid="uid://by2rontoh6rsx" path="res://ui/scene/level_base_path.tscn" id="4_2akvs"]
@@ -47,10 +47,9 @@ _data = {
 }
 point_count = 5
 
-[node name="Level" type="Node2D" unique_id=1270510859 node_paths=PackedStringArray("checkpoint")]
-script = ExtResource("1_tj7uv")
+[node name="Level" type="Node2D" unique_id=1270510859]
+script = ExtResource("1_5jjs2")
 scene_selection = 1
-checkpoint = NodePath("Checkpoint")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=481279556]
 

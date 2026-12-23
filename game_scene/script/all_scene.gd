@@ -1,6 +1,6 @@
 extends Node2D
 
-class_name BaseScene
+class_name Scene
 
 enum SceneSelection {
 	BASE,
@@ -11,7 +11,6 @@ enum SceneSelection {
 const PAUSE_MENU = preload("res://ui/scene/pause_menu.tscn")
 
 @export var scene_selection: SceneSelection
-@export var checkpoint: Node2D
 
 var player_ref: Player
 var can_pause: bool = false
@@ -26,12 +25,8 @@ func _ready() -> void:
 	player_ref = get_tree().get_first_node_in_group(
 		 Constants.PLAYER_BODY_GROUP
 	)
-	# level scene selection condition
-	if scene_selection == SceneSelection.LEVEL:
-		player_ref.set_process_unhandled_input(true)
-		SignalManager.on_player_put_checkpoint.connect(move_checkpoint)
-	else:
-		player_ref.set_process_unhandled_input(false)
+	
+	player_ref.set_process_unhandled_input(false)
 
 	# starts fade in
 	fade_in()
@@ -52,8 +47,6 @@ func fade_in() -> void:
 	player_ref.can_get_input = false
 	GameData.set_checkpoint_pos(GameData.get_level_start_pos(scene_select()))
 	player_ref.global_position = GameData.get_checkpoint_pos()
-	if scene_selection == SceneSelection.LEVEL:
-		move_checkpoint()
 	await get_tree().create_timer(0.3).timeout   # time to land
 
 	# zoom in and fade in together
@@ -95,6 +88,3 @@ func open_pause_menu() -> void:
 	var pause_menu := PAUSE_MENU.instantiate()
 	canvas_layer.add_child(pause_menu)
 	get_tree().paused = true # pause the game
-
-func move_checkpoint() -> void:
-	checkpoint.global_position = GameData.get_checkpoint_pos()

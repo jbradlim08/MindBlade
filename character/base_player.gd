@@ -98,6 +98,7 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("left-click") \
 			and get_viewport().gui_get_hovered_control() == null \
 			and not is_mouse_over_clickable():
+		# if the mouse position is not on clickable node (bag, pause button, etc)
 		attack_requested = true
 	if event.is_action_pressed("to_checkpoint"):
 		if can_teleport:
@@ -503,7 +504,6 @@ func transition() -> void:
 	# 3. fade in
 	entrance() # zoom in player
 	var fade_in := create_tween()
-	print(global_position, " | ", GameData.get_checkpoint_pos())
 	fade_in.tween_property(fade_rect, "color:a", 0.0, 0.5)
 	await fade_in.finished
 
@@ -512,6 +512,7 @@ func transition() -> void:
 	set_enemies_active(true) # enemies resume
 	
 func set_enemies_active(active: bool) -> void:
+	# set all enemies process mode to "disabled" during transition() after player die
 	var mode := Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
 	for enemy in get_tree().get_nodes_in_group(Constants.ENEMY_BODY_GROUP):
 		enemy.process_mode = mode
@@ -543,6 +544,7 @@ func is_on_floor_in_group(group: StringName) -> bool:
 				return true
 	return false
 
+# this function is to check whether the object that the mouse at is clickable or not
 func is_mouse_over_clickable() -> bool:
 	var query := PhysicsPointQueryParameters2D.new()
 	query.position = get_global_mouse_position()
@@ -638,6 +640,7 @@ func use_life_rune(life_rune: LifeRune) -> void:
 		return
 	GameData.incr_player_hp(20)
 	GameData.subtract_rune(life_rune, 1)
+	# signal: update the health UI
 	SignalManager.on_player_healed.emit(global_position)
 #endregion
 

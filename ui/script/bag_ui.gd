@@ -27,7 +27,7 @@ func refresh() -> void:
 	for child in rune_grid.get_children():
 		child.queue_free()
 		
-	# renew everything
+	# renew everything (material and rune) from GameData
 	for mtrial in GameData.materials:
 		var slot := ITEM_SLOT.instantiate()
 		material_grid.add_child(slot)
@@ -37,6 +37,7 @@ func refresh() -> void:
 		rune_grid.add_child(slot)
 		slot.rune_setup(rune, GameData.runes[rune])
 
+# used when player open or close the bag
 func change_visibility() -> void:
 	item_container.visible = not item_container.visible
 	SoundManager.play_clip(sound, SoundManager.OPEN_BAG_SOUND, 2.5, 1.0)

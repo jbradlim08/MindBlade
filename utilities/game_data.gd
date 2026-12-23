@@ -51,6 +51,7 @@ static func add_material(material: MaterialData, amount: int = 1) -> void:
 	if materials.get(material, 0) + amount > MATERIAL_MAX_AMOUNT:
 		return
 	materials[material] = materials.get(material, 0) + amount
+	# update bag UI when item is changed
 	SignalManager.on_items_changed.emit()
 
 static func subtract_material(material: MaterialData, amount: int) -> void:
@@ -61,11 +62,13 @@ static func subtract_material(material: MaterialData, amount: int) -> void:
 	# clear from backpack
 	if materials[material] <= 0:
 		materials.erase(material)
+	# update bag UI when item is changed
 	SignalManager.on_items_changed.emit()
 
 static func add_rune(rune: RuneData, amount: int = 1) -> void:
 	# capped to 100, but the condition is done in crafting_menu due to the material subtraction has to happen first
 	runes[rune] = runes.get(rune, 0) + amount
+	# update bag UI when item is changed
 	SignalManager.on_items_changed.emit()
 
 static func subtract_rune(rune: RuneData, amount: int) -> void:
@@ -76,13 +79,14 @@ static func subtract_rune(rune: RuneData, amount: int) -> void:
 	# clear from backpack
 	if runes[rune] <= 0:
 		runes.erase(rune)
+	# update bag UI when item is changed
 	SignalManager.on_items_changed.emit()
 
 static func max_craftable_rune(rune: RuneData) -> int:
 	var min_req: int = 200
 	for material in rune.cost:
 		if materials.has(material):
-			var craftable_amount: int = materials[material] / rune.cost[material]
+			var craftable_amount: int = floori(materials[material] / rune.cost[material])
 			if min_req > craftable_amount:
 				min_req = craftable_amount
 		else: # if player doesn't have only 1 item, return
