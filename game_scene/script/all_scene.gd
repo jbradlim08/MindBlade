@@ -44,6 +44,7 @@ func fade_in() -> void:
 	fade_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(fade_rect)
 
+	# no input permit, set the checkpoint starting pos and teleport the player to there
 	player_ref.can_get_input = false
 	GameData.set_checkpoint_pos(GameData.get_level_start_pos(scene_select()))
 	player_ref.global_position = GameData.get_checkpoint_pos()

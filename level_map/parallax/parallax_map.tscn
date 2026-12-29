@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://k7g4am42doir"]
+
+[ext_resource type="TileSet" uid="uid://bt26xbnlxywe5" path="res://level_map/parallax/parallax.tres" id="1_7136a"]
+
+[node name="ParallaxMap" type="TileMapLayer" unique_id=138758694]
+tile_set = ExtResource("1_7136a")

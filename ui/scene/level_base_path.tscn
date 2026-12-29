@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://o27vhyq3noo6" path="res://ui/script/base_level_path.gd" id="1_gpolu"]
 [ext_resource type="LabelSettings" uid="uid://dh4iep34llxqx" path="res://asset/fonts/pixel_font_45.tres" id="2_gpolu"]
 [ext_resource type="Texture2D" uid="uid://naiqu7r25dm8" path="res://asset/art/ui/level_base_path.png" id="2_u3cuk"]
+[ext_resource type="Texture2D" uid="uid://dpbaubv0culva" path="res://asset/art/miscallenous/point_light.png" id="4_u3cuk"]
 
 [node name="LevelBasePath" type="Control" unique_id=232920028]
 layout_mode = 3
@@ -14,6 +15,13 @@ grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_gpolu")
 type = 1
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=794322951]
+position = Vector2(96, 555)
+color = Color(0.92156863, 0.6392157, 0.3764706, 1)
+energy = 5.0
+texture = ExtResource("4_u3cuk")
+texture_scale = 0.2
 
 [node name="Sprite" type="MarginContainer" parent="." unique_id=146901124]
 layout_mode = 1

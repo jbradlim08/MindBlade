@@ -332,6 +332,9 @@ func set_state(new_state: PlayerState) -> void:
 		#return
 	if cur_state == new_state:
 		return
+	
+	if cur_state != PlayerState.HURT:
+		self_modulate = Color.WHITE # default the color
 
 	prev_state = cur_state
 	cur_state = new_state
